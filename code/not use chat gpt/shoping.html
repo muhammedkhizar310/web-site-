@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Boxing Shop</title>
+<!-- Link Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+<link rel="stylesheet" href="shop.css" />
+</head>
+<body>
+ <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ✅ Navbar -->
+  <nav>
+    <div class="logo">🥊 Boxing Club</div>
+
+    <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i><span>Home</span></a></li>
+      <li><a href="shoping.html"><i class="fas fa-shopping-bag"></i><span>Shop</span></a></li>
+      <li><a href="ab.html"><i class="fas fa-user"></i><span>About</span></a></li>
+      <li><a href="c.html"><i class="fas fa-dumbbell"></i><span>Classes</span></a></li>
+      <li><a href="#"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
+    </ul>
+  </nav>
+
+
+<!-- Slider -->
+<div class="slider">
+  <div class="slides" id="slides">
+    <img src="1.webp" alt="Boxing Gloves" />
+    <img src="2.webp" alt="Focus Mitts" />
+    <img src="3.webp" alt="Punching Bag" />
+    <img src="4.webp" alt="Headgear" />
+    <img src="5.webp" alt="Boxing Shoes" />
+    <img src="6.webp" alt="Hand Wraps" />
+      <img src="7.webp" alt="Hand Wraps" />
+        <img src="8.webp" alt="Hand Wraps" />
+        <img src="9.webp" alt="Hand Wraps" />
+          <img src="10.webp" alt="Hand Wraps" />
+  </div>
+  <div class="arrow prev" onclick="moveSlide(-1)">&#10094;</div>
+  <div class="arrow next" onclick="moveSlide(1)">&#10095;</div>
+</div>
+
+<!-- Animated Heading -->
+<h1 class="animated-heading">Shop The Best Boxing Gear</h1>
+
+<!-- Products -->
+<div class="products" id="products">
+  <!-- JS will insert products here -->
+</div>
+
+<footer>
+  &copy; 2025 Boxing Club. All rights reserved.
+</footer>
+
+<script>
+// Slider JS
+const slides = document.getElementById('slides');
+const totalSlides = slides.children.length;
+let index = 0;
+
+function moveSlide(direction) {
+  index += direction;
+  if(index < 0) index = totalSlides - 1;
+  if(index >= totalSlides) index = 0;
+  slides.style.transform = `translateX(-${index * 100}vw)`;
+}
+
+// Auto slide every 4s
+setInterval(() => moveSlide(1), 4000);
+
+// Products data - 40 items (sample repeating base items)
+const baseProducts = [
+  {name: "Boxing Gloves", desc: "Premium training gloves", price: "PKR 4,500", img: "p1.jpg"},
+  {name: "Focus Mitts", desc: "Train your punches", price: "PKR 2,800", img: "p6.jpg"},
+  {name: "Punching Bag", desc: "Heavy-duty training bag", price: "PKR 8,500", img: "p5.jpg"},
+  {name: "Headgear", desc: "Protect your head", price: "PKR 3,200", img: "p4.jpg"},
+  {name: "Boxing Shoes", desc: "Lightweight shoes", price: "PKR 5,000", img: "p8.jpg"},
+  {name: "Hand Wraps", desc: "Protect your hands", price: "PKR 1,200", img: "p10.jpg"}
+];
+
+const productsContainer = document.getElementById('products');
+
+// Generate 40 products by repeating baseProducts
+for(let i=0; i<40; i++){
+  const product = baseProducts[i % baseProducts.length];
+  
+  const productDiv = document.createElement('div');
+  productDiv.classList.add('product');
+  
+  productDiv.innerHTML = `
+    <img src="${product.img}" alt="${product.name}" />
+    <h3>${product.name}</h3>
+    <p>${product.desc}</p>
+    <div class="price">${product.price}</div>
+    <button>Add to Cart</button>
+  `;
+  
+  productsContainer.appendChild(productDiv);
+}
+</script>
+
+</body>
+</html>

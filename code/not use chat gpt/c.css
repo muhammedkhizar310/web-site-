@@ -1,0 +1,238 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #121212;
+  color: #eee;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Navbar */
+nav {
+  background-color: #1a1a1a;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+/* ===== Logo Left Aligned ===== */
+.logo {
+  color: red;
+  font-size: 1.8rem;
+  font-weight: bold;
+}
+
+/* ===== Nav Links ===== */
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 3rem; /* spacing between items */
+  margin: 0 auto;
+  padding: 0;
+  flex: 1;
+}
+
+/* ===== Link Styling ===== */
+.nav-links li a {
+  position: relative;
+  text-decoration: none;
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.3s ease;
+}
+
+/* ===== Icons Styling ===== */
+.nav-links li a i {
+  font-size: 1.3rem;
+}
+
+/* ===== Hover Underline Effect ===== */
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  bottom: -6px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background-color: red;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+.nav-links li a:hover {
+  color: red;
+}
+
+/* ===== Responsive (Optional) ===== */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+    margin-top: 1rem;
+  }
+}
+
+/* Container */
+.container {
+  flex: 1;
+  max-width: 900px;
+  margin: 3rem auto 4rem;
+  padding: 0 1.5rem;
+}
+
+/* Title */
+.page-title {
+  text-align: center;
+  font-size: 2.8rem;
+  font-weight: 800;
+  margin-bottom: 2.5rem;
+  color: #ff4444;
+  text-shadow: 0 0 8px #ff4444aa;
+}
+
+/* Form Section */
+.form-section {
+  background: #1f1f1f;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 25px rgba(255, 68, 68, 0.3);
+  margin-bottom: 3rem;
+}
+
+.form-section form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+label {
+  font-weight: 600;
+  font-size: 1rem;
+  color: #ff6666;
+}
+
+select,
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: none;
+  font-size: 1rem;
+  background-color: #2a2a2a;
+  color: #eee;
+  transition: background-color 0.3s ease;
+}
+
+select:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="tel"]:focus {
+  outline: none;
+  background-color: #3b0000;
+}
+
+.time-days {
+  margin-top: -0.5rem;
+  margin-bottom: 1.2rem;
+  padding: 0.8rem 1rem;
+  background-color: #330000;
+  border-radius: 6px;
+  font-weight: 600;
+  color: #ff8888;
+  box-shadow: 0 0 8px #ff4444cc;
+  user-select: none;
+}
+
+/* Button */
+button {
+  margin-top: 1rem;
+  padding: 0.85rem 1.5rem;
+  background-color: #ff4444;
+  border: none;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  box-shadow: 0 0 15px #ff4444aa;
+}
+
+button:hover {
+  background-color: #cc0000;
+  box-shadow: 0 0 20px #cc0000bb;
+}
+
+/* Map Section */
+.map-section {
+  margin-bottom: 3rem;
+}
+
+.map-section h2 {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: #ff4444;
+  font-weight: 700;
+  text-shadow: 0 0 6px #ff4444bb;
+}
+
+.map-container {
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 0 20px #ff4444aa;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 1rem 0;
+  background-color: #1f1f1f;
+  color: #aaa;
+  font-size: 0.9rem;
+  user-select: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .page-title {
+    font-size: 2rem;
+  }
+
+  .form-section {
+    padding: 1.5rem 1.5rem;
+  }
+  
+  nav {
+    justify-content: center;
+  }
+  
+  .nav-links {
+    gap: 1.2rem;
+  }
+}

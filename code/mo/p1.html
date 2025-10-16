@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bread Card</title>
+  
+  <style>
+    :root{
+      --primary:#7b4e22;
+      --accent:#b3834c;
+      --paper:#fff;
+      --muted:#7a7a7a;
+      --radius:12px;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: #f5f5f5;
+      padding: 32px;
+      margin:0;
+      color:#222;
+    }
+
+    /* Top bar with back button */
+    .top-bar{
+      margin-bottom:20px;
+    }
+    .back-btn{
+      background:var(--accent);
+      color:var(--paper);
+      border:none;
+      padding:10px 18px;
+      border-radius:8px;
+      cursor:pointer;
+      font-weight:600;
+      transition:background 0.2s;
+    }
+    .back-btn:hover{ background:var(--primary); }
+
+    /* Card layout */
+    .card{
+      display:flex;
+      gap:28px;
+      background:var(--paper);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:0 8px 30px rgba(34,34,34,0.08);
+      max-width:1100px;
+      margin:0 auto;
+    }
+
+    /* Left image */
+    .left{
+      flex:0 0 420px;
+      background:linear-gradient(180deg, rgba(123,78,34,0.03), rgba(179,131,76,0.03));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+    }
+    .product-img{
+      width:100%;
+      max-width:360px;
+      border-radius:10px;
+      object-fit:cover;
+      box-shadow:0 6px 20px rgba(123,78,34,0.12);
+    }
+
+    /* Right side */
+    .right{
+      padding:28px 32px;
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .title-row{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+    }
+    h1{margin:0;font-size:26px;color:var(--primary)}
+    .price{font-size:20px;font-weight:700;color:var(--accent)}
+    .desc{color:var(--muted)}
+
+    .options{
+      border-top:1px solid #eee;
+      border-bottom:1px solid #eee;
+      padding:14px 0;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    .option{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:10px;
+      border-radius:10px;
+      cursor:pointer;
+    }
+    .option:hover{background:#fffaf5}
+    .option input{margin-right:12px}
+    .option-label{display:flex;align-items:center;gap:12px}
+    .option-price{color:var(--muted)}
+    .opt-title{font-weight:700}
+    .opt-price-right{color:var(--muted)}
+
+    .label-bold{font-weight:700}
+    textarea{
+      width:100%;
+      min-height:80px;
+      border:1px solid #ddd;
+      padding:12px;
+      border-radius:8px;
+    }
+
+    .controls{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      margin-top:12px;
+    }
+    .qty{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid #ddd;
+      border-radius:10px;
+      padding:6px;
+    }
+    .qty button{
+      background:var(--primary);
+      color:var(--paper);
+      border:none;
+      border-radius:6px;
+      padding:6px 12px;
+      cursor:pointer;
+    }
+    .qty .num{min-width:40px;text-align:center;font-weight:700}
+
+    .add-row{display:flex;gap:10px;align-items:center}
+    .total{background:var(--primary);color:var(--paper);padding:10px 16px;border-radius:8px;font-weight:700}
+    .add-btn{background:var(--accent);color:var(--paper);padding:10px 20px;border:none;border-radius:8px;cursor:pointer}
+
+    @media(max-width:880px){
+      .card{flex-direction:column}
+      .left{flex:0 0 auto}
+      .product-img{max-width:260px}
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Back Button -->
+  <div class="top-bar">
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <div class="card" role="region" aria-label="Bread product card">
+    <div class="left">
+      <img src="ck2.png" alt="Bread" class="product-img">
+    </div>
+
+    <div class="right">
+      <div>
+        <div class="title-row">
+          <h1>TEACAKE</h1>
+          <div class="price" id="unitPrice">Rs. 500</div>
+        </div>
+        <p class="desc">Soft and fresh bread, perfect for your meal.</p>
+      </div>
+
+      <div class="options" role="radiogroup" aria-label="Choose size">
+        <label class="option" data-price="500">
+          <div class="option-label">
+            <input type="radio" name="size" value="6" checked>
+            <div>
+              <div class="opt-title">6 Pieces</div>
+              <div class="option-price">Rs. 500</div>
+            </div>
+          </div>
+          <div class="opt-price-right">Rs. 500</div>
+        </label>
+
+        <label class="option" data-price="1000">
+          <div class="option-label">
+            <input type="radio" name="size" value="dozen">
+            <div>
+              <div class="opt-title">Dozen</div>
+              <div class="option-price">Rs. 1000</div>
+            </div>
+          </div>
+          <div class="opt-price-right">Rs. 1000</div>
+        </label>
+      </div>
+
+      <div class="special">
+        <label for="instr" class="label-bold">Special Instructions</label>
+        <textarea id="instr" placeholder="Please enter instructions about this item"></textarea>
+      </div>
+
+      <div class="controls">
+        <div class="qty" aria-label="Quantity selector">
+          <button type="button" id="dec">−</button>
+          <div class="num" id="qty">1</div>
+          <button type="button" id="inc">+</button>
+        </div>
+
+        <div class="add-row">
+          <div class="total" id="total">Rs. 1000</div>
+          <button class="add-btn" id="addCart">Add to Cart ➜</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function goBack(){
+      window.history.back();
+    }
+
+    (function(){
+      const radios = document.querySelectorAll('input[name="size"]');
+      const unitPriceEl = document.getElementById('unitPrice');
+      const totalEl = document.getElementById('total');
+      const qtyEl = document.getElementById('qty');
+      const inc = document.getElementById('inc');
+      const dec = document.getElementById('dec');
+      const addCart = document.getElementById('addCart');
+
+      let qty = 1;
+
+      function getSelectedPrice(){
+        const checked = document.querySelector('input[name="size"]:checked');
+        const parent = checked.closest('.option');
+        return Number(parent.dataset.price) || 0;
+      }
+
+      function update(){
+        const price = getSelectedPrice();
+        const subtotal = price * qty;
+        const total = subtotal + 500; // ✅ fixed 500 extra
+
+        unitPriceEl.textContent = 'Rs. ' + price.toLocaleString();
+        totalEl.textContent = 'Rs. ' + total.toLocaleString();
+        qtyEl.textContent = qty;
+      }
+
+      radios.forEach(r => r.addEventListener('change', update));
+      inc.addEventListener('click', ()=>{ qty++; update(); });
+      dec.addEventListener('click', ()=>{ if(qty>1){ qty--; update(); }});
+
+      addCart.addEventListener('click', ()=>{
+        const price = getSelectedPrice();
+        const instr = document.getElementById('instr').value.trim();
+        const subtotal = price * qty;
+        const total = subtotal + 500;
+
+        alert(`Added to cart:\nItem: Bread\nPrice each: Rs. ${price.toLocaleString()}\nQuantity: ${qty}\nSubtotal: Rs. ${subtotal.toLocaleString()}\n+ Extra: Rs. 500\nTotal: Rs. ${total.toLocaleString()}\nInstructions: ${instr || '—'}`);
+      });
+
+      // init
+      update();
+    })();
+  </script>
+</body>
+</html>

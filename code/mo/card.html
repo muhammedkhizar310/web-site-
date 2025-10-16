@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Rasmalai Card</title>
+  <link rel="stylesheet" href="card.css">
+</head>
+<body>
+  <!-- Back Button -->
+  <div class="top-bar">
+    <button class="back-btn" onclick="goBack()">⬅ Back</button>
+  </div>
+
+  <div class="card" role="region" aria-label="Rasmalai product card">
+    <div class="left">
+      <img src="pi1.jpg" alt="Rasmalai" class="product-img">
+    </div>
+
+    <div class="right">
+      <div>
+        <div class="title-row">
+          <h1>PiZzA</h1>
+          <div class="price" id="unitPrice">Rs. 3,090</div>
+        </div>
+        <p class="desc">Soft cottage dumplings soaked in sweet, flavored milk syrup.</p>
+      </div>
+
+      <div class="options" role="radiogroup" aria-label="Choose size">
+        <label class="option" data-price="3090">
+          <div class="option-label">
+            <input type="radio" name="size" value="6" checked>
+            <div>
+              <div class="opt-title">6 Pieces</div>
+              <div class="option-price">Rs. 3,090</div>
+            </div>
+          </div>
+          <div class="opt-price-right">Rs. 3,090</div>
+        </label>
+
+        <label class="option" data-price="6180">
+          <div class="option-label">
+            <input type="radio" name="size" value="dozen">
+            <div>
+              <div class="opt-title">Dozen</div>
+              <div class="option-price">Rs. 6,180</div>
+            </div>
+          </div>
+          <div class="opt-price-right">Rs. 6,180</div>
+        </label>
+      </div>
+
+      <div class="special">
+        <label for="instr" class="label-bold">Special Instructions</label>
+        <textarea id="instr" placeholder="Please enter instructions about this item"></textarea>
+      </div>
+
+      <div class="controls">
+        <div class="qty" aria-label="Quantity selector">
+          <button type="button" id="dec">−</button>
+          <div class="num" id="qty">1</div>
+          <button type="button" id="inc">+</button>
+        </div>
+
+        <div class="add-row">
+          <div class="total" id="total">Rs. 3,090</div>
+          <button class="add-btn" id="addCart">Add to Cart ➜</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="card .js"></script>
+</body>
+</html>

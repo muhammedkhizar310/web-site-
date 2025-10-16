@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Boxing Classes</title>
+  <!-- Font Awesome for icons -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+  />
+  <link rel="stylesheet" href="c.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">🥊 Boxing Club</div>
+      <ul class="nav-links">
+      <li><a href="index.html"><i class="fas fa-home"></i><span>Home</span></a></li>
+      <li><a href="shoping.html"><i class="fas fa-shopping-bag"></i><span>Shop</span></a></li>
+      <li><a href="ab.html"><i class="fas fa-user"></i><span>About</span></a></li>
+      <li><a href="c.css"><i class="fas fa-dumbbell"></i><span>Classes</span></a></li>
+      <li><a href="#"><i class="fas fa-envelope"></i><span>Contact</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- Main Content -->
+  <main class="container">
+
+    <h1 class="page-title">Join Our Boxing Classes</h1>
+
+    <!-- Classes Form -->
+    <section class="form-section">
+      <form id="classForm">
+        <label for="classSelect">Select Class Level</label>
+        <select id="classSelect" name="classLevel" required>
+          <option value="" disabled selected>Select your class</option>
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+
+        <div id="classTimeDays" class="time-days" aria-live="polite"></div>
+
+        <label for="name">Full Name</label>
+        <input
+          type="text"
+          id="name"
+          name="name"
+          placeholder="Enter your full name"
+          required
+        />
+
+        <label for="email">Email Address</label>
+        <input
+          type="email"
+          id="email"
+          name="email"
+          placeholder="Enter your email"
+          required
+        />
+
+        <label for="phone">Phone Number</label>
+        <input
+          type="tel"
+          id="phone"
+          name="phone"
+          placeholder="Enter your phone number"
+          required
+        />
+
+        <button type="submit">Register Now</button>
+      </form>
+    </section>
+
+    <!-- Map Section -->
+    <section class="map-section">
+      <h2>Our Location</h2>
+      <div class="map-container">
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3623.809890123068!2d67.07697521440394!3d24.87187588401805!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3eb33f33a6e42227%3A0xf2d7e6d8f53d1a98!2sBoxing%20Club!5e0!3m2!1sen!2s!4v1598459756111!5m2!1sen!2s"
+          width="100%"
+          height="300"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    &copy; 2025 Boxing Club. All rights reserved.
+  </footer>
+
+  <script>
+    const classSelect = document.getElementById('classSelect');
+    const timeDaysDiv = document.getElementById('classTimeDays');
+
+    const classSchedules = {
+      beginner: {
+        days: "Monday, Wednesday, Friday",
+        time: "6:00 PM - 7:30 PM"
+      },
+      intermediate: {
+        days: "Tuesday, Thursday, Saturday",
+        time: "7:00 PM - 8:30 PM"
+      },
+      advanced: {
+        days: "Monday to Saturday",
+        time: "8:00 PM - 9:30 PM"
+      }
+    };
+
+    classSelect.addEventListener('change', () => {
+      const selected = classSelect.value;
+      if (classSchedules[selected]) {
+        timeDaysDiv.innerHTML = `
+          <p><strong>Class Days:</strong> ${classSchedules[selected].days}</p>
+          <p><strong>Class Time:</strong> ${classSchedules[selected].time}</p>
+        `;
+      } else {
+        timeDaysDiv.innerHTML = '';
+      }
+    });
+
+    // Optional: Form submit handler
+    document.getElementById('classForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      alert('Thank you for registering! We will contact you soon.');
+      this.reset();
+      timeDaysDiv.innerHTML = '';
+    });
+  </script>
+</body>
+</html>
